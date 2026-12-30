@@ -1,0 +1,10 @@
+[DEFAULT]
+backend = systemd
+banaction = nftables-multiport
+bantime = 2m
+findtime = 5m
+maxretry = 3
+
+[sshd]
+enabled = true
+port = ssh

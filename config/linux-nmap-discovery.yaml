@@ -1,0 +1,17 @@
+detect:
+  event: NEW_PROCESS
+  op: ends with
+  path: event/FILE_PATH
+  value: /nmap
+  case sensitive: false
+
+respond:
+  - action: report
+    name: linux-nmap-network-discovery
+    metadata:
+      description: Detects execution of Nmap on a Linux endpoint (MITRE ATT&CK T1046)
+      level: medium
+      tags:
+        - mitre.t1046
+        - discovery
+        - arch-lab

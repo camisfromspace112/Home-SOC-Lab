@@ -1,0 +1,30 @@
+detect:
+  event: NEW_PROCESS
+  op: or
+  rules:
+    - op: starts with
+      path: event/FILE_PATH
+      value: /tmp/
+    - op: starts with
+      path: event/FILE_PATH
+      value: /dev/shm/
+    - op: and
+      rules:
+        - op: matches
+          path: event/FILE_PATH
+          re: .*/(sh|bash|dash|python3?|perl|php|ruby)$
+        - op: matches
+          path: event/COMMAND_LINE
+          re: .*(/tmp/|/dev/shm/).*
+
+respond:
+  - action: report
+    name: linux-suspicious-tmp-execution
+    metadata:
+      description: Detects binaries or scripts executed from world-writable staging directories (/tmp or /dev/shm) (MITRE ATT&CK T1059.004)
+      level: high
+      tags:
+        - mitre.t1059
+        - mitre.t1059.004
+        - execution
+        - arch-lab

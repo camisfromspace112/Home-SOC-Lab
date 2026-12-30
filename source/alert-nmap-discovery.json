@@ -1,0 +1,92 @@
+{
+  "author": "analyst@example.com",
+  "cat": "linux-nmap-network-discovery",
+  "detect": {
+    "event": {
+      "COMMAND_LINE": "nmap -sS -sV 127.0.0.1",
+      "FILE_PATH": "/usr/bin/nmap",
+      "HASH": "5f25e4757557801c4879b7adeea67bf70aa3ffd840ccff6005aeb5061508db40",
+      "MEMORY_USAGE": 15327232,
+      "PARENT": {
+        "COMMAND_LINE": "-bash",
+        "CREATION_TIME": 1798512116070,
+        "FILE_PATH": "/usr/bin/bash",
+        "HASH": "c14c8f498f3be96f076ceb07d65dba584a86dca3c86b5dce65ed0f6cae73358d",
+        "MEMORY_USAGE": 5144576,
+        "PARENT_ATOM": "11111111111111111111111111111111",
+        "PARENT_PROCESS_ID": 765,
+        "PROCESS_ID": 768,
+        "THIS_ATOM": "22222222222222222222222222222222",
+        "THREADS": 1,
+        "TIMESTAMP": 1798514088876,
+        "USER_ID": 0,
+        "USER_NAME": "root"
+      },
+      "PARENT_PROCESS_ID": 768,
+      "PROCESS_ID": 1913,
+      "THREADS": 1,
+      "USER_ID": 0,
+      "USER_NAME": "root"
+    },
+    "routing": {
+      "arch": 2,
+      "did": "",
+      "event_id": "00000000-0000-0000-0000-000000000001",
+      "event_time": 1798514159112,
+      "event_type": "NEW_PROCESS",
+      "ext_ip": "203.0.113.10",
+      "hostname": "linux-lab-01",
+      "iid": "00000000-0000-0000-0000-000000000002",
+      "int_ip": "10.0.0.10",
+      "latency": 174,
+      "moduleid": 2,
+      "oid": "00000000-0000-0000-0000-000000000003",
+      "parent": "22222222222222222222222222222222",
+      "plat": 536870912,
+      "sid": "00000000-0000-0000-0000-000000000004",
+      "tags": [
+        "ext:ext-yara",
+        "lc:system"
+      ],
+      "this": "33333333333333333333333333333333"
+    }
+  },
+  "detect_id": "00000000-0000-0000-0000-000000000005",
+  "detect_mtd": {
+    "description": "Detects execution of Nmap on a Linux endpoint (MITRE ATT&CK T1046)",
+    "level": "medium",
+    "tags": [
+      "mitre.t1046",
+      "discovery",
+      "arch-lab"
+    ]
+  },
+  "gen_time": 1798514159286,
+  "link": "https://app.limacharlie.io/orgs/00000000-0000-0000-0000-000000000003/sensors/00000000-0000-0000-0000-000000000004/timeline?time=1798514159&selected=33333333333333333333333333333333",
+  "namespace": "general",
+  "routing": {
+    "arch": 2,
+    "did": "",
+    "event_id": "00000000-0000-0000-0000-000000000001",
+    "event_time": 1798514159112,
+    "event_type": "NEW_PROCESS",
+    "ext_ip": "203.0.113.10",
+    "hostname": "linux-lab-01",
+    "iid": "00000000-0000-0000-0000-000000000002",
+    "int_ip": "10.0.0.10",
+    "latency": 174,
+    "moduleid": 2,
+    "oid": "00000000-0000-0000-0000-000000000003",
+    "parent": "22222222222222222222222222222222",
+    "plat": 536870912,
+    "sid": "00000000-0000-0000-0000-000000000004",
+    "tags": [
+      "ext:ext-yara",
+      "lc:system"
+    ],
+    "this": "33333333333333333333333333333333"
+  },
+  "source": "00000000-0000-0000-0000-000000000003.00000000-0000-0000-0000-000000000002.00000000-0000-0000-0000-000000000004.20000000.2",
+  "source_rule": "general.linux-nmap-discovery",
+  "ts": 1798514159000
+}

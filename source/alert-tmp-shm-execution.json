@@ -1,0 +1,89 @@
+{
+  "author": "analyst@example.com",
+  "cat": "linux-suspicious-tmp-execution",
+  "detect": {
+    "event": {
+      "COMMAND_LINE": "/dev/shm/staged_id",
+      "FILE_PATH": "/dev/shm/staged_id",
+      "PARENT": {
+        "COMMAND_LINE": "-bash",
+        "FILE_PATH": "/usr/bin/bash",
+        "HASH": "c14c8f498f3be96f076ceb07d65dba584a86dca3c86b5dce65ed0f6cae73358d",
+        "MEMORY_USAGE": 4882432,
+        "PARENT_ATOM": "11111111111111111111111111111111",
+        "PARENT_PROCESS_ID": 2544,
+        "PROCESS_ID": 2547,
+        "THIS_ATOM": "22222222222222222222222222222222",
+        "THREADS": 1,
+        "TIMESTAMP": 1798515253870,
+        "USER_ID": 0,
+        "USER_NAME": "root"
+      },
+      "PARENT_PROCESS_ID": 2547,
+      "PROCESS_ID": 2632,
+      "USER_ID": 0,
+      "USER_NAME": "root"
+    },
+    "routing": {
+      "arch": 2,
+      "did": "",
+      "event_id": "00000000-0000-0000-0000-000000000001",
+      "event_time": 1798515512447,
+      "event_type": "NEW_PROCESS",
+      "ext_ip": "203.0.113.10",
+      "hostname": "linux-lab-01",
+      "iid": "00000000-0000-0000-0000-000000000002",
+      "int_ip": "10.0.0.10",
+      "latency": 66,
+      "moduleid": 2,
+      "oid": "00000000-0000-0000-0000-000000000003",
+      "parent": "22222222222222222222222222222222",
+      "plat": 536870912,
+      "sid": "00000000-0000-0000-0000-000000000004",
+      "tags": [
+        "ext:ext-yara",
+        "lc:system"
+      ],
+      "this": "33333333333333333333333333333333"
+    }
+  },
+  "detect_id": "00000000-0000-0000-0000-000000000005",
+  "detect_mtd": {
+    "description": "Detects binaries or scripts executed from /tmp or /dev/shm (MITRE ATT&CK T1059.004)",
+    "level": "high",
+    "tags": [
+      "mitre.t1059",
+      "mitre.t1059.004",
+      "execution",
+      "arch-lab"
+    ]
+  },
+  "gen_time": 1798515512513,
+  "link": "https://app.limacharlie.io/orgs/00000000-0000-0000-0000-000000000003/sensors/00000000-0000-0000-0000-000000000004/timeline?time=1798515512&selected=33333333333333333333333333333333",
+  "namespace": "general",
+  "routing": {
+    "arch": 2,
+    "did": "",
+    "event_id": "00000000-0000-0000-0000-000000000001",
+    "event_time": 1798515512447,
+    "event_type": "NEW_PROCESS",
+    "ext_ip": "203.0.113.10",
+    "hostname": "linux-lab-01",
+    "iid": "00000000-0000-0000-0000-000000000002",
+    "int_ip": "10.0.0.10",
+    "latency": 66,
+    "moduleid": 2,
+    "oid": "00000000-0000-0000-0000-000000000003",
+    "parent": "22222222222222222222222222222222",
+    "plat": 536870912,
+    "sid": "00000000-0000-0000-0000-000000000004",
+    "tags": [
+      "ext:ext-yara",
+      "lc:system"
+    ],
+    "this": "33333333333333333333333333333333"
+  },
+  "source": "00000000-0000-0000-0000-000000000003.00000000-0000-0000-0000-000000000002.00000000-0000-0000-0000-000000000004.20000000.2",
+  "source_rule": "general.linux-tmp-shm-execution",
+  "ts": 1798515512000
+}
